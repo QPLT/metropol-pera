@@ -215,6 +215,16 @@ aside p{color:var(--s)}
  #giris.son .dug>*{min-height:50px}
  #giris .kaydir{display:none}
 }
+
+.bento>.tam{grid-column:span 6;min-height:0;display:grid;grid-template-columns:2fr 1fr 1fr;gap:26px;align-items:end}
+.kirak .kbas small{display:block;font:600 11px Poppins;letter-spacing:.28em;color:#d6ae60;margin-bottom:12px}
+.kirak .rak{font-size:clamp(40px,3.6vw,54px);white-space:nowrap}
+.kirak .kkol{border-left:1px solid #d6ae6040;padding-left:24px}
+#yan .kira{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:14px;padding:12px 14px;border:1px solid #d6ae6040;border-radius:12px;background:#d6ae600d}
+#yan .kira span{flex-basis:100%;font:600 11px Poppins;letter-spacing:.2em;text-transform:uppercase;color:#d6ae60}
+#yan .kira b{font:700 20px Pagella,serif;color:#f6e4ac}
+#yan .kira em{font:500 13px Poppins;font-style:normal;color:#b2bac8}
+@media(max-width:860px){.bento>.tam{grid-column:auto;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}.kirak .kbas{grid-column:1/-1}.kirak .kkol{padding-left:16px}.kirak .rak{font-size:clamp(24px,6.6vw,30px)}.kirak .kkol b{font-size:20px}}
 </style></head><body>
 <div id="acilis" aria-hidden="true" hidden><img src="img/q.webp" alt=""><p></p></div>
 <section id="giris" hidden aria-label="Metropol Pera"></section>
@@ -292,8 +302,9 @@ function kat(k){
   document.querySelectorAll("[data-i]").forEach(e=>tus(e,()=>dal(sahne.querySelector(`[data-i="${e.dataset.i}"]`),"#daire-"+e.dataset.i)));
   yan.querySelectorAll("[data-k]").forEach(e=>{if(e.disabled)e.style.opacity=.4;e.onclick=()=>git("#kat-"+e.dataset.k)});esle();
 }
+const tl=x=>x.toLocaleString("tr-TR")+" TL";
 function yanDaire(d,ac){
-  yan.innerHTML=`<div><h1>Daire ${d.no}</h1><p>${d.kat}. kat, ${d.t.tip}, ${m2(d.t.alan)}${d.sat?". Bu daire satıldı.":""}</p></div>
+  yan.innerHTML=`<div><h1>Daire ${d.no}</h1><p>${d.kat}. kat, ${d.t.tip}, ${m2(d.t.alan)}${d.sat?". Bu daire satıldı.":""}</p>${!d.sat&&A.kira?.[d.t.tip]?`<p class="kira"><span>Kira getirisi</span><b>aylık ${tl(A.kira[d.t.tip])}</b><em>yıllık ${tl(A.kira[d.t.tip]*12)}</em></p>`:""}</div>
   <ul class="liste">${d.t.oda.map((o,i)=>{const v=A.gorsel[o[2]],ic=`<b>${o[0]}</b><span class="sag">${m2(o[1])}</span>`;return`<li>${v?`<button data-i="${i}" class="${ac===i?"on":""}">${ic}</button>`:`<div data-i="${i}">${ic}</div>`}</li>`}).join("")}</ul>
   ${d.sat?`<button class="wa ilan" id="diger">${d.kat}. kattaki diğer dairelere bakın</button>`:`<a class="wa ana" target="_blank" rel="noopener" href="${wa(d)}">Daire ${d.no} fiyatını WhatsApp'tan sorun</a>`}
   <button class="wa ilan" id="gtur">Gerçek turu izleyin</button>
@@ -367,6 +378,7 @@ function bolumler(top,sat){const k=A.tipler.map(t=>t.alan),en=Math.min(...k),eb=
   <div><div class="rak">${top-sat}</div><b>daire satışta</b><span>5 katta, planda tek tek görebilirsiniz.</span></div>
   <div class="genis"><b>Ana yol üzerinde</b><span>İstanbul–Antalya yolu binanın önünden geçiyor. Zemin katta Necati Akar Türk Mutfağı ve Hacıbey Kuruyemiş var.</span></div>
   <div><b>Teta Mühendislik</b><span>Binanın müteahhidi. Yıldırım Beyazıt Mahallesi, Kütahya.</span></div>
+  ${A.kira?`<div class="tam kirak"><div class="kbas"><small>KİRA GETİRİSİ</small><b>Oturun ya da kiraya verin.</b><span>Ana yol üzerinde, iskânlı ve oturulan bir binada daireler bugünkü piyasada şu kiralarla kiralanıyor.</span></div>${Object.entries(A.kira).map(([t,v])=>`<div class="kkol"><div class="rak">${(v/1000).toLocaleString("tr-TR")} bin TL</div><b>${t} aylık</b><span>yıllık ${(v*12/1000).toLocaleString("tr-TR")} bin TL</span></div>`).join("")}</div>`:""}
  </div></section>
  <section><div class="bb" data-h><small>GÖREREK SEÇİN</small><h3>Daireyi gezmeden<br><em>önce görün.</em></h3><i></i><p>Plandan seçin, içini gerçek fotoğraf ve videoyla inceleyin, sonra randevuyla yerinde görün.</p></div>
  <div class="yol" data-h="grup">

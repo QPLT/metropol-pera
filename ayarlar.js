@@ -7,6 +7,8 @@ window.AYAR = {
   // WhatsApp numarası: ülke koduyla, boşluksuz. Örnek: "905321234567"
   // Boş bırakılırsa WhatsApp açılır ama kişiyi ziyaretçi seçer.
   whatsapp: "905393002407",
+  // Aylık kira getirisi (TL), daire tipine göre.
+  kira: { "1+1": 30000, "2+0": 35000 },
 
   // Satılan dairelerin numaraları (1-45). Örnek: [4, 12, 27]
   satilan: [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 16, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 35, 36, 38, 41],
