@@ -1,7 +1,7 @@
 // DÜZENLENECEK TEK DOSYA
 window.AYAR = {
   proje: "Metropol",
-  blok: "Pera Blok",
+  blok: "Pera",
   konum: "Yıldırım Beyazıt Mah., Kütahya",
 
   // WhatsApp numarası: ülke koduyla, boşluksuz. Örnek: "905321234567"
