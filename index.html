@@ -4,10 +4,10 @@
 <meta name="theme-color" content="#071022">
 <link rel="icon" href="img/q.png">
 
-<meta name="description" content="Kütahya Metropol Pera: iskânı alınmış binada satılık 1+1 ve 2+0 daireler. Planı inceleyin, daireleri 3D turla ve gerçek fotoğraflarla gezin.">
+<meta name="description" content="Kütahya Metropol Pera: iskânı alınmış binada satılık 1+1 ve 2+0 daireler. Planı inceleyin, daireleri 3B turla ve gerçek fotoğraflarla gezin.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Metropol Pera · Qtahya Platinum Gayrimenkul">
-<meta property="og:description" content="Kütahya Metropol Pera: iskânı alınmış binada satılık 1+1 ve 2+0 daireler. Planı inceleyin, daireleri 3D turla ve gerçek fotoğraflarla gezin.">
+<meta property="og:description" content="Kütahya Metropol Pera: iskânı alınmış binada satılık 1+1 ve 2+0 daireler. Planı inceleyin, daireleri 3B turla ve gerçek fotoğraflarla gezin.">
 <meta property="og:image" content="https://pera.qtahyaplatinum.com/img/paylas.jpg">
 <meta property="og:url" content="https://pera.qtahyaplatinum.com/">
 <meta name="twitter:card" content="summary_large_image">
@@ -241,6 +241,81 @@ aside p{color:var(--s)}
 #giris .ipucu2.git{opacity:0}
 @media(max-width:860px){#giris .pist{height:calc(100dvh + 240dvh)}#giris .ipucu2{bottom:22px}#giris .kat.arsa,#giris .kat.tas,#giris .kat.gece{bottom:24%}#giris:not(.yazi) .pin::after{background:linear-gradient(180deg,#050c1a99 0,transparent 16%,transparent 62%,#050c1af2 78%)}}
 @media(prefers-reduced-motion:reduce){#giris .kat.arsa>*,#giris .kat.tas>*{transform:none}}
+
+/* 3B bina */
+#sahne.b3{background:#0c1a33;touch-action:none}
+#b3{position:absolute;inset:0}#b3 canvas{width:100%;height:100%;display:block;outline:none;animation:b3gel 1.2s ease both}
+@keyframes b3gel{from{opacity:0}}
+#b3yuk{position:absolute;inset:0;z-index:4;display:grid;place-content:center;justify-items:center;gap:16px;background:#0a152a;color:#cdd4e2;font-size:14px;transition:opacity .9s}
+#b3yuk.git{opacity:0;pointer-events:none}#b3yuk img{height:92px;width:auto}#b3yuk i{display:block;width:180px;height:2px;background:#ffffff1f;border-radius:2px;overflow:hidden}#b3yuk i b{display:block;height:100%;width:0;background:#d6ae60;transition:width .4s}
+#b3ip{position:fixed;z-index:30;pointer-events:none;background:#071022ee;border:1px solid #d6ae6066;border-radius:12px;padding:10px 14px;font-size:13px;color:#cdd4e2;transform:translate(-50%,calc(-100% - 16px));white-space:nowrap}
+#b3ip b{display:block;font:700 18px Pagella,serif;color:#f3f1ec}#b3ip em{font-style:normal;font-weight:600;color:#59d694}#b3ip em.x{color:#aeb6c6}
+#b3lej{position:absolute;z-index:3;left:24px;top:24px;display:flex;gap:16px;background:#071022cc;border-radius:999px;padding:10px 18px;font-size:13px;color:#f3f1ec}#b3lej i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+#b3lej[hidden],#b3ip[hidden]{display:none}
+#b3hv{position:absolute;z-index:3;left:24px;bottom:96px;background:#071022e6;border:1px solid #ffffff1a;border-radius:18px;padding:14px 16px 16px;color:#f3f1ec}#b3hv[hidden]{display:none}#b3hv p{margin:0 0 8px;font-size:12.5px;color:#aeb6c6}#b3hv div+p{margin-top:14px}#b3hv div{display:flex;gap:6px}
+#b3hv button{font:inherit;font-size:14px;color:#f3f1ec;background:#ffffff0f;border:0;border-radius:999px;padding:9px 15px;cursor:pointer}#b3hv button[aria-pressed=true]{background:#d6ae60;color:#0c1a33;font-weight:600}#b3m[aria-expanded=true]{color:#e9c987}
+.nokta{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:10px;background:#7d8494}.nokta.s{background:#2fbf71}
+.temsil{font-size:12.5px;color:#9aa5ba}
+@media(max-width:860px){#sahne.b3{aspect-ratio:auto;height:calc(62dvh + 66px)}#sahne.b3 #b3{bottom:66px}#sahne.b3 .arac{position:absolute;left:0;right:0;bottom:0;max-width:none;border-radius:0;height:66px}#b3lej{left:12px;top:12px;padding:8px 14px}#b3hv{left:10px;right:10px;bottom:74px}#b3hv button{flex:1;padding:11px 4px;font-size:13px}}
+#pano{--b:#d6ae60;--k0:#0c1a33;--y:#f3f1ec;--cz:#ffffff2e}#pano{outline:0;border-radius:0;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#071022;overflow:hidden;color:var(--y)}#pano canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-4px}#pano canvas:active{cursor:grabbing}.pn{position:absolute;inset:0;pointer-events:none;overflow:hidden}#pano button{font:600 15px Poppins,system-ui;background:#071022e0;color:var(--y);border:1px solid #ffffff2e;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer;white-space:nowrap}.pn button{position:absolute;left:0;top:0;pointer-events:auto;border-color:var(--b)!important;visibility:hidden}#pano button:hover,.pa button[aria-pressed=true]{background:var(--b)!important;color:var(--k0)!important}.pu{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px;pointer-events:none}.pu>div{background:#071022e0;border-radius:8px;padding:9px 14px;font:400 14px/1.4 Poppins,system-ui}.pu b{display:block;font-size:18px}.pu button{pointer-events:auto}.pa{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;overflow-x:auto;padding:14px 16px calc(14px + env(safe-area-inset-bottom));scrollbar-width:none}.pa button{flex:none}.pa button:first-child{margin-left:auto}.pa button:last-child{margin-right:auto}.py{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#071022e0;padding:12px 18px;border-radius:8px;font:400 15px Poppins,system-ui}
+#pano .pn button{display:flex;flex-direction:column;align-items:center;gap:7px;padding:0;min-width:88px;background:none!important;border:0!important;color:#fff!important;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;text-shadow:0 1px 6px #000,0 0 2px #000;transition:opacity .25s}#pano .pn button::before{content:"";width:76px;height:27px;border-radius:50%;border:4px solid #fff;background:#ffffff38;box-shadow:0 0 0 2px #07102266,0 4px 14px #0007;transition:border-color .2s,background .2s}#pano .pn button:hover::before,#pano .pn button:focus-visible::before{border-color:var(--b);background:#d6ae6066}#pano.yurur .pn button{opacity:0;pointer-events:none}/* giriş: 3B bina, dönen video kartları, altın neon ve Q */
+:root{--nq:drop-shadow(0 0 5px #f6d98a99) drop-shadow(0 0 20px #d6ae6073)}
+.nq{display:block;aspect-ratio:640/620;height:auto;filter:var(--nq);pointer-events:none;animation:nqn 5s ease-in-out infinite}
+@keyframes nqn{50%{filter:drop-shadow(0 0 9px #f6d98acc) drop-shadow(0 0 34px #d6ae60a6)}}
+.nl{position:absolute;pointer-events:none;border-radius:4px;background:#fff0c4;box-shadow:0 0 5px 1px #f6d98a,0 0 16px 3px #d6ae60b3,0 0 46px 8px #d6ae6059}
+#giris .kat.ger>img{translate:14% 1%;scale:1.16;object-position:50% 0}
+#giris .neon{position:absolute;inset:0;z-index:1;pointer-events:none}
+#giris .neon .nl{opacity:.9;transform:scaleY(0);transform-origin:bottom;transition:transform 1.3s cubic-bezier(.2,.7,.2,1)}
+#giris .neon .a{left:0;bottom:0;width:3px;height:62%}#giris .neon .b{left:clamp(9px,1.4vw,20px);bottom:0;width:2px;height:40%;transition-delay:.15s}
+#giris .neon .c{right:0;bottom:0;width:3px;height:46%;transition-delay:.1s}#giris .neon .d{right:clamp(9px,1.4vw,20px);bottom:0;width:2px;height:28%;transition-delay:.25s}
+#giris .neon .nl{transform:scaleY(var(--n,.35))}#giris.son .neon .nl{--n:1}
+#giris .neon .q1{position:absolute;left:50%;bottom:11vh;width:clamp(84px,9vw,128px);margin-left:calc(clamp(84px,9vw,128px)/-2);transition:opacity .6s}
+#giris.yazi .neon .q1{opacity:0}
+#giris .halka{position:absolute;z-index:2;right:0;width:56%;bottom:clamp(48px,10vh,104px);height:var(--kh);--kw:clamp(128px,min(14.6vw,25vh),250px);--kh:calc(var(--kw)*1.3);perspective:1300px;opacity:0;visibility:hidden;transform:translateY(40px);transition:opacity .9s .2s,transform 1.1s .2s cubic-bezier(.2,.7,.2,1),visibility 0s 1.1s;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#giris.son .halka{opacity:1;visibility:visible;transform:none;transition-delay:.2s,.2s,0s}#giris .halka:active{cursor:grabbing}
+#giris .halka .yor{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+#giris .halka a{position:absolute;width:var(--kw);height:var(--kh);left:calc(var(--kw)/-2);top:calc(var(--kh)/-2);border-radius:14px;overflow:hidden;background:#0a1529;color:#f5f0e7;text-decoration:none;backface-visibility:hidden;border:1.5px solid #f6e4ac;box-shadow:0 0 12px #f6d98a8c,0 0 36px #d6ae6059;-webkit-user-drag:none}
+#giris .halka video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+#giris .halka a::after{content:"";position:absolute;inset:0;background:linear-gradient(#050c1a00 60%,#050c1ae6)}
+#giris .halka b{position:absolute;z-index:1;left:12px;right:12px;bottom:10px;font:600 clamp(13px,1.15vw,16px)/1.25 Poppins,sans-serif}#giris .halka b span{display:block;font-weight:400;font-size:12px;color:#d7dbe4}
+#giris .halka a img{position:absolute;z-index:1;right:9px;top:9px;width:26px;height:auto}
+#giris .iz{position:absolute;left:4%;right:4%;top:calc(100% - 22px);height:46px;border-radius:50%;border:2px solid #fff0c4;border-top-color:transparent;filter:drop-shadow(0 0 4px #f6d98a) drop-shadow(0 0 14px #d6ae60)}
+#giris ol,#giris .kunye2{transition:opacity .5s}#giris.son ol,#giris.son .kunye2{opacity:0}
+#giris.son .ic{max-width:min(46vw,760px)}#giris.son h2{font-size:clamp(34px,4.1vw,72px)}
+/* alt bölümler */
+.alt{overflow:hidden}.alt section{position:relative}.alt .bb{position:relative}
+.alt .bb>.nq{position:absolute;right:0;top:50%;translate:0 -50%;width:clamp(140px,17vw,214px)}
+.alt .nl.y{height:2px;right:clamp(170px,20vw,254px);width:clamp(60px,14vw,200px);top:50%}.alt .nl.y+.nl.y{top:calc(50% + 14px);width:clamp(36px,8vw,120px)}
+.alt .nl.k{width:3px;height:260px;top:0;left:calc(50% - 50vw)}.alt section:nth-of-type(even) .nl.k{left:auto;right:calc(50% - 50vw)}
+.bento>div:not(.uzun):not(.tam)::before{content:"";position:absolute;right:18px;top:18px;width:38px;aspect-ratio:640/620;background:url(img/q.webp) center/contain no-repeat;filter:drop-shadow(0 0 7px #d6ae6099)}
+.bento>div{box-shadow:0 0 22px #d6ae601a}.yol a{box-shadow:0 0 22px #d6ae6026}
+.cagri{border-color:#f6e4ac!important;box-shadow:0 0 12px #f6d98a59,0 0 54px #d6ae6040,inset 0 0 40px #d6ae601f}
+.alt .cagri .bb>.nq{position:static;translate:none;margin:0 auto 26px;width:112px}
+/* site içi panel */
+#yan{box-shadow:inset 2px 0 0 #f6d98a,inset 14px 0 26px -14px #d6ae60b3}
+@media(max-width:860px){
+ #giris .kat.ger{bottom:44%!important}#giris .kat.ger>img{translate:none;scale:1;object-position:50% 40%}
+ #giris.son .pin::after{background:linear-gradient(180deg,#050c1a73 0,#050c1a00 14%,#050c1a00 34%,#050c1ae6 52%,#050c1a 58%)!important}
+ #giris .halka{left:0;right:0;width:auto;bottom:auto;top:31%;--kw:clamp(96px,28vw,128px);perspective:800px}
+ #giris.son .ic{max-width:none;bottom:22px}#giris.son .ic p{font-size:14px;margin:8px 0 14px!important}#giris.son .sayac{margin-bottom:16px!important}#giris.son .ic small{margin-bottom:8px}#giris.son h2{font-size:clamp(30px,8.8vw,40px)!important}
+ #giris .halka a{border-radius:11px}#giris .halka a img{width:20px;right:7px;top:7px}#giris .halka b{left:9px;right:9px;bottom:7px}
+ .alt .bb>.nq{width:84px;top:-6px;translate:none}.alt .nl.y{display:none}.alt .bb h3{padding-right:92px}.alt .cagri .bb h3{padding-right:0}
+ #yan{box-shadow:inset 0 2px 0 #f6d98a,inset 0 14px 26px -14px #d6ae60b3}
+}
+@media(max-width:860px) and (max-height:720px){#giris.son .ic p{display:none}#giris .halka{top:28%}}
+@media(prefers-reduced-motion:reduce){.nq{animation:none}}
+
+/* 3B kat görünümünde daire numaraları */
+.nolar{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.nolar b{position:absolute;left:0;top:0;min-width:38px;height:38px;padding:0 9px;display:grid;place-items:center;border-radius:19px;background:rgba(7,14,34,.9);border:1.5px solid #e6c778;color:#fff;font-size:16px;font-weight:700;line-height:1;box-shadow:0 0 14px rgba(230,185,92,.45)}
+.nolar b.satildi{border-color:#7d879b;color:#aab3c5;box-shadow:none}
+@media(max-width:860px){.nolar b{min-width:30px;height:30px;padding:0 6px;font-size:13px}}
+#giris .kat.yolda>canvas{animation:none!important;width:100%;height:100%;object-fit:cover}
+#giris .kat.yolda{background:#0a1427}#giris .kat.ger{z-index:0}
+#giris .pist{height:calc(100dvh + 380dvh)}
+#giris:not(.son) .pin::after{background:linear-gradient(180deg,#050c1a99 0,transparent 18%,transparent 80%,#050c1ab0)}
+@media(max-width:860px){#giris .pist{height:calc(100dvh + 320dvh)}#giris:not(.son) .pin::after{background:linear-gradient(180deg,#050c1a99 0,transparent 16%,transparent 84%,#050c1ab0)}#sahne .arac{gap:6px;padding:10px 8px}#sahne .arac .dg,#sahne .arac .seg button{padding:0 9px;font-size:13px}}
+#giris .neon .q1{transition:opacity .6s,scale .8s}#giris.yolcu .neon .q1{scale:.42;translate:0 34%}#giris.yolcu .kunye2{opacity:0}
 </style></head><body>
 <div id="acilis" aria-hidden="true" hidden><img src="img/q.webp" alt=""><p></p></div>
 <section id="giris" hidden aria-label="Metropol Pera"></section>
@@ -261,7 +336,7 @@ const N=(x,y)=>{if(!uc)return[x,y];const w=H[6]*x+H[7]*y+1;return[(H[0]*x+H[1]*y
 const nok=s=>s.split(" ").map(q=>N(...q.split(",").map(Number)).map(v=>v.toFixed(1)).join(",")).join(" ");
 const kose=([x,y,w,h])=>`${x},${y} ${x+w},${y} ${x+w},${y+h} ${x},${y+h}`;
 const azHareket=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const secim=()=>`<div class="seg"><button data-u="1" aria-pressed="${uc}">3D</button><button data-u="0" aria-pressed="${!uc}">Ölçülü plan</button></div>`;
+const secim=()=>`<div class="seg"><button data-u="1" aria-pressed="${uc}">3B</button><button data-u="0" aria-pressed="${!uc}">Ölçülü plan</button></div>`;
 const secimBag=f=>sahne.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{uc=!!+b.dataset.u;onceki="";f()});
 // plandan odaya dalis
 function dal(el,h){
@@ -292,19 +367,54 @@ function nav(ad){
   $("#nav").innerHTML="";
   [["Bina","#bina",1],["Kat",`#kat-${son.kat}`,son.kat],["Daire",`#daire-${son.no}`,son.no],["Çevre","#cevre/0",1]].forEach(([n,h,v])=>{const b=document.createElement("button");b.textContent=n;b.disabled=!v;if(n===ad)b.setAttribute("aria-current","step");b.onclick=()=>git(h);$("#nav").append(b)});
 }
-function bina(){
+let b3=null,b3ac=true,b3kat=null,b3zaman="gunduz",b3mev="sonbahar",b3hava="acik",b3sat=false,b3ayr=false,b3pan=false;const b3kap=document.createElement("div");b3kap.id="b3";
+function b3yukle(){
+  if(b3)return b3;const y=document.createElement("div");y.id="b3yuk";y.innerHTML=`<img src="img/q.webp" alt=""><span>3B bina hazırlanıyor</span><i><b></b></i>`;b3kap.append(y);
+  return b3=import("./js/bina3b.min.js?v=2").then(m=>m.kur(b3kap,{bilgi:no=>A.satilan.includes(no)?"satildi":"satista",sec:no=>{b3ip(0);git("#daire-"+no)},ustunde:b3ip,
+    yuklendi:o=>{if(o<0){y.querySelector("span").textContent="3B bina açılamadı.";b3ac=false;setTimeout(()=>sahne.classList.contains("b3")&&bina(),900);return}y.querySelector("b").style.width=o*100+"%";if(o>=1)setTimeout(()=>y.classList.add("git"),250)}})).catch(e=>{console.error(e);b3ac=false;bina()});
+}
+function b3ip(no,x,y,dok){
+  let e=$("#b3ip");if(!no){if(e)e.hidden=true;return}if(!e){e=document.createElement("div");e.id="b3ip";document.body.append(e)}
+  const d=bilgi(no);e.innerHTML=`<b>Daire ${no}</b>${d.kat}. kat · ${d.t.tip} · ${m2(d.t.alan)}<br><em class="${d.sat?"x":""}">${d.sat?"Satıldı":"Satışta"}</em>${dok?" · açmak için yeniden dokunun":""}`;
+  e.hidden=false;const g=e.offsetWidth/2+10;e.style.left=Math.min(innerWidth-g,Math.max(g,x))+"px";e.style.top=Math.max(120,y)+"px";
+}
+function binaUc(k){
+  nav("Bina");b3kat=k||null;const ilk=!sahne.contains(b3kap);if(ilk){sahne.innerHTML="";sahne.append(b3kap)}sahne.className="b3";sahne.querySelectorAll(".arac,#b3lej,#b3hv").forEach(x=>x.remove());
+  if(k)b3ayr=false;const h3=(t,s,L)=>L.map(([a,v])=>`<button data-${t}="${a}" aria-pressed="${s===a}">${v}</button>`).join("");const p=(a,v)=>`<button data-z="${a}" aria-pressed="${b3zaman===a}">${v}</button>`;
+  sahne.insertAdjacentHTML("beforeend",`<div id="b3lej" ${b3sat?"":"hidden"}><span><i style="background:#2fbf71"></i>Satışta: ${45-A.satilan.length}</span><span><i style="background:#a9b0bd"></i>Satıldı: ${A.satilan.length}</span></div><div id="b3hv" ${b3pan?"":"hidden"}><p>Saat</p><div>${p("sabah","Sabah")}${p("gunduz","Gündüz")}${p("aksam","Akşam")}${p("gece","Gece")}</div><p>Mevsim</p><div>${h3("m",b3mev,[["ilkbahar","İlkbahar"],["yaz","Yaz"],["sonbahar","Sonbahar"],["kis","Kış"]])}</div><p>Hava</p><div>${h3("h",b3hava,[["acik","Açık"],["yagmur","Yağmurlu"],["kar","Karlı"],["sis","Sisli"]])}</div></div><div class="arac"><div class="seg"><button id="b3s" aria-pressed="${b3sat}">Satış durumu</button><button id="b3a" aria-pressed="${b3ayr}">Katları ayır</button></div><button class="dg" id="b3m" aria-expanded="${b3pan}">Saat ve mevsim</button>${k?`<button class="dg" id="b3g">Tüm bina</button>`:`<button class="dg" id="b3t">Çevresinde dön</button>`}<button class="dg" id="b3r">Cephe görseli</button></div>`);
+  const h=b3yukle();h?.then(b=>{if(!b)return;b.duraklat(false);b.mevsim(b3mev);b.hava(b3hava);b.saat(b3zaman);b.satis(b3sat);const d=b.durum();if(d.kat!==b3kat)k?b.kat(k):b.genel();if(b.durum().ayrik!==b3ayr)b.ayir(b3ayr)});
+  const ile=f=>b3?.then?.(b=>b&&f(b));
+  $("#b3s").onclick=()=>{b3sat=!b3sat;binaUc(k)};$("#b3a").onclick=()=>{b3ayr=!b3ayr;if(k){git("#bina")}else{ile(b=>b3ayr?b.ayir(true):b.genel());$("#b3a").setAttribute("aria-pressed",b3ayr)}};
+  sahne.querySelectorAll("[data-z]").forEach(x=>x.onclick=()=>{b3zaman=x.dataset.z;ile(b=>b.saat(b3zaman));sahne.querySelectorAll("[data-z]").forEach(q=>q.setAttribute("aria-pressed",q===x))});
+  const hv=()=>{sahne.querySelectorAll("[data-m]").forEach(q=>q.setAttribute("aria-pressed",q.dataset.m===b3mev));sahne.querySelectorAll("[data-h]").forEach(q=>q.setAttribute("aria-pressed",q.dataset.h===b3hava));ile(b=>{b.mevsim(b3mev);b.hava(b3hava)})};
+  $("#b3m").onclick=()=>{b3pan=!b3pan;$("#b3hv").hidden=!b3pan;$("#b3m").setAttribute("aria-expanded",b3pan)};
+  sahne.querySelectorAll("[data-m]").forEach(x=>x.onclick=()=>{b3mev=x.dataset.m;if(b3mev!=="kis"&&b3hava==="kar")b3hava="acik";hv()});
+  sahne.querySelectorAll("[data-h]").forEach(x=>x.onclick=()=>{b3hava=x.dataset.h;if(b3hava==="kar")b3mev="kis";hv()});
+  if($("#b3g"))$("#b3g").onclick=()=>git("#bina");if($("#b3t"))$("#b3t").onclick=()=>ile(b=>b.tur(!b.durum().tur));$("#b3r").onclick=()=>{b3ac=false;bina()};
+  if(!k){binaYan();document.querySelectorAll("aside [data-i]").forEach(e=>e.onclick=()=>git("#bina/"+e.dataset.i));return}
+  const d=A.tipler.map((_,i)=>bilgi((k-1)*9+i+1));
+  yan.innerHTML=`<h1>${k}. kat</h1><p>${musait(k)?musait(k)+" daire satışta.":"Bu katta satılık daire kalmadı."} Bina üzerinden ya da listeden bir daireye dokunun.</p>
+  <ul class="liste">${d.map(x=>`<li><button data-i="${x.no}"><b><span class="nokta ${x.sat?"":"s"}"></span>Daire ${x.no}</b><span>${x.t.tip}</span><span class="sag ${x.sat?"x":""}">${x.sat?"Satıldı":m2(x.t.alan)}</span></button></li>`).join("")}</ul>
+  <div class="ikili"><button ${k<2?"disabled":""} data-k="${k-1}">Alt kat</button><button ${k>4?"disabled":""} data-k="${k+1}">Üst kat</button></div><button class="wa ilan" id="b3p">${k}. kat planını açın</button>`;
+  yan.querySelectorAll("[data-i]").forEach(e=>{const n=+e.dataset.i;e.onclick=()=>git("#daire-"+n);e.onmouseenter=()=>ile(b=>b.vurgula(n));e.onmouseleave=()=>ile(b=>b.vurgula(0))});
+  yan.querySelectorAll("[data-k]").forEach(e=>{if(e.disabled)e.style.opacity=.4;e.onclick=()=>git("#bina/"+e.dataset.k)});$("#b3p").onclick=()=>git("#kat-"+k);
+}
+function bina(k){
+  if(b3ac&&/^#bina/.test(location.hash))return binaUc(k);
   nav("Bina");sahne.className=gece?"gece":"";
   sahne.innerHTML=`<svg viewBox="0 0 2400 1490" preserveAspectRatio="xMidYMid slice"><image href="img/bina-gunduz.jpg" width="2400" height="1490"/><image id="gece" href="img/bina-gece.jpg" width="2400" height="1490"/>${KY.map(([u,a],i)=>`<polygon class="kat" data-i="${i+1}" tabindex="0" role="button" aria-label="${i+1}. kat" points="${[[365,u+12],[580,u],[2108,u],[2108,a],[580,a],[365,a+(i?12:0)]].map(p=>p[0]+","+(p[1]*1.5-(p[0]==365?0:0))).join(" ")}"/>`).join("")}<rect id="perde" width="2400" height="1490"/><defs><clipPath id="kc"><rect id="kes" x="365" width="1743"/></clipPath></defs><g class="kayan" style="visibility:hidden;pointer-events:none;transform-box:view-box"><g clip-path="url(#kc)"><image href="img/bina-${gece?"gece":"gunduz"}.jpg" width="2400" height="1490"/></g></g></svg>
-  <div class="arac"><div class="seg"><button data-g="0">Gündüz</button><button data-g="1">Gece</button></div><button class="dg" id="ger">Gerçek çekim</button><button class="dg" id="cephevideo">Cephe videosu</button></div>`;$("#ger").onclick=()=>git("#cevre/0");
+  <div class="arac"><div class="seg"><button data-g="0">Gündüz</button><button data-g="1">Gece</button></div><button class="dg" id="uc3">3B bina</button><button class="dg" id="ger">Gerçek çekim</button><button class="dg" id="cephevideo">Cephe videosu</button></div>`;$("#ger").onclick=()=>git("#cevre/0");$("#uc3").onclick=()=>{b3ac=true;/^#bina/.test(location.hash)?bina():git("#bina")};
   $("#cephevideo").onclick=()=>oynat(null,"video/cephe-qplat3.mp4","Pera cephe çekimi");
   const g=()=>sahne.querySelectorAll("[data-g]").forEach(b=>b.setAttribute("aria-pressed",!!+b.dataset.g===gece));g();
   sahne.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{gece=!!+b.dataset.g;sahne.classList.toggle("gece",gece);sahne.querySelector(".kayan image").setAttribute("href",`img/bina-${gece?"gece":"gunduz"}.jpg`);g()});
+  binaYan();document.querySelectorAll("[data-i]").forEach(e=>tus(e,()=>cek(+e.dataset.i)));esle();
+}
+function binaYan(){
   yan.innerHTML=`<div><h1>Katınızı seçin</h1></div><p>${A.konum}. Binanın üzerinden ya da listeden bir kata dokunun.</p>
   <ul class="liste">${[5,4,3,2,1].map(k=>`<li><button data-i="${k}"><b>${k}. kat</b><span class="sag">${musait(k)?musait(k)+" daire satılık":"Tamamı satıldı"}</span></button></li>`).join("")}</ul>
   <a class="wa" target="_blank" rel="noopener" href="${wa()}">WhatsApp'tan bilgi alın</a>
   ${A.ilan["*"]?`<a class="wa ilan" target="_blank" rel="noopener" href="${A.ilan["*"]}">Sahibinden proje ilanını açın</a>`:""}
-  <div class="kunye"><img src="img/teta.png" alt="Teta Mühendislik"><span>Müteahhit: Teta Mühendislik</span></div>`;
-  document.querySelectorAll("[data-i]").forEach(e=>tus(e,()=>cek(+e.dataset.i)));esle();
+  <div class="kunye"><img src="img/teta.png" alt="Teta Mühendislik"><span>Müteahhit: Teta Mühendislik</span></div>${sahne.classList.contains("b3")?`<p class="temsil">Bina kat planından, çevresi drone çekimlerinden modellendi. Çevredeki yapılar ve uzaklıklar temsilidir.</p>`:""}`;
 }
 function kat(k){
   son.kat=k;nav("Kat");sahne.className="plan"+(uc?" uc":"")+(onceki==="bina"?" gir3":onceki?" gir":"");
@@ -323,16 +433,18 @@ function yanDaire(d,ac){
   yan.innerHTML=`<div><h1>Daire ${d.no}</h1><p>${d.kat}. kat, ${d.t.tip}, ${m2(d.t.alan)}${d.sat?". Bu daire satıldı.":""}</p>${!d.sat&&A.kira?.[d.t.tip]?`<p class="kira"><span>Kira getirisi</span><b>aylık ${tl(A.kira[d.t.tip])}</b><em>yıllık ${tl(A.kira[d.t.tip]*12)}</em></p>`:""}</div>
   <ul class="liste">${d.t.oda.map((o,i)=>{const v=A.gorsel[o[2]],ic=`<b>${o[0]}</b><span class="sag">${m2(o[1])}</span>`;return`<li>${v?`<button data-i="${i}" class="${ac===i?"on":""}">${ic}</button>`:`<div data-i="${i}">${ic}</div>`}</li>`}).join("")}</ul>
   ${d.sat?`<button class="wa ilan" id="diger">${d.kat}. kattaki diğer dairelere bakın</button>`:`<a class="wa ana" target="_blank" rel="noopener" href="${wa(d)}">Daire ${d.no} fiyatını WhatsApp'tan sorun</a>`}
-  <button class="wa ilan" id="gtur">Gerçek turu izleyin</button>
-  <a class="wa ilan" href="tur.html?d=${d.no}">3D turda gezin</a>
+  ${IC360[d.no]?`<button class="wa ilan" id="ic360">3B turda gezin</button>`:""}
+  <button class="wa ilan" id="gtur">Örnek daireyi izleyin</button>
   ${(A.ilan[d.no]||(!A.satilan.includes(d.no)&&A.ilan["*"]))?`<a class="wa ilan" target="_blank" rel="noopener" href="${A.ilan[d.no]||A.ilan["*"]}">Sahibinden ilanını açın</a>`:""}
   ${dvid(d.no)?`<button class="wa ilan" id="izle">Dairenin videosunu izleyin</button>`:""}
   <p style="font-size:14px">${d.t.render?"Fotoğraflar ve tasarım görselleri bu daire tipine aittir.":"Fotoğraflar ve tasarım görselleri 49,5 m²'lik daireye aittir; bu dairede eşyalar aynı, yerleşim farklıdır."} Ölçüler etüt planından alınmıştır.</p>`;
   if(d.sat)$("#diger").onclick=()=>git("#kat-"+d.kat);
   $("#gtur").onclick=()=>oynat(null,"video/gercek-tur.mp4",d.t.render?"Daire "+d.no+" tipi · gerçek tur":"Pera iç tasarım turu · örnek daire");
   if($("#izle"))$("#izle").onclick=()=>oynat(d.no);
+  if(turAc&&$("#ic360"))setTimeout(()=>$("#ic360")?.click(),60);turAc=0;
+  if($("#ic360"))$("#ic360").onclick=()=>import("./js/ic360.min.js?v=8").then(m=>m.panoAc({baslik:"Daire "+d.no+" · "+d.t.tip+" · "+m2(d.t.alan),not:"temsili",t:Math.abs(IC360[d.no]),ters:IC360[d.no]<0,kapan(){}})).catch(()=>{if($("#ic360"))$("#ic360").textContent="3B tur açılamadı, yeniden deneyin"});
 }
-const dvid=no=>A.video[no]||A.video["*"];
+let turAc=0;if(/\/3b$/.test(location.hash)){turAc=1;history.replaceState(null,"",location.hash.slice(0,-3))}addEventListener("click",e=>{turAc=e.target.closest?.("a[data-tur]")&&!e.defaultPrevented?1:0});const IC360={10:1,19:1,37:1,39:2,40:3,18:-1,27:-1,45:-1};const dvid=no=>A.video[no]||A.video["*"];
 function oynat(no,v=dvid(no),baslik="Daire "+no+" videosu"){
   if(!v)return;const onceOdak=document.activeElement,o=document.createElement("div");o.id="oynat";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label",baslik);
   o.innerHTML=`<video src="${v}" controls autoplay playsinline></video><button>Kapat</button>`;document.body.append(o);
@@ -387,7 +499,7 @@ function cevre(n){
 }
 function bolumler(top,sat){const k=A.tipler.map(t=>t.alan),en=Math.min(...k),eb=Math.max(...k),f=x=>String(x).replace(".",",");
  return`<a class="kaydir" href="#alt-neden" aria-label="Aşağı kaydırın">KAYDIRIN</a><div class="alt">
- <section id="alt-neden"><div class="bb" data-h><small>NEDEN PERA</small><h3>Bitmiş bina,<br><em>hazır yaşam.</em></h3><i></i><p>Beklenecek bir şantiye yok. Bina tamamlandı, iskânı alındı, komşularınız taşındı.</p></div>
+ <section id="alt-neden"><div class="bb" data-h><i class="nl k"></i><i class="nl y"></i><i class="nl y"></i><img class="nq" src="img/q.webp" alt="" loading="lazy"><small>NEDEN PERA</small><h3>Bitmiş bina,<br><em>hazır yaşam.</em></h3><i></i><p>Beklenecek bir şantiye yok. Bina tamamlandı, iskânı alındı, komşularınız taşındı.</p></div>
  <div class="bento" data-h="grup">
   <div class="genis uzun"><div class="gor" style="background-image:url(img/k/g-salon-1.jpg)"></div><b>İskân alındı</b><span>${top} dairenin ${sat} tanesi satıldı ve oturuluyor. Gördüğünüz fotoğraflar bu binada çekildi.</span></div>
   <div><div class="rak">${f(en)}–${f(eb)}</div><b>m² daireler</b><span>1+1 ve 2+0 seçenekleri.</span></div>
@@ -396,13 +508,13 @@ function bolumler(top,sat){const k=A.tipler.map(t=>t.alan),en=Math.min(...k),eb=
   <div><b>Teta Mühendislik</b><span>Binanın müteahhidi. Yıldırım Beyazıt Mahallesi, Kütahya.</span></div>
   ${A.kira?`<div class="tam kirak"><div class="kbas"><small>KİRA GETİRİSİ</small><b>Oturun ya da kiraya verin.</b><span>Ana yol üzerinde, iskânlı ve oturulan bir binada daireler bugünkü piyasada şu kiralarla kiralanıyor.</span></div>${Object.entries(A.kira).map(([t,v])=>`<div class="kkol"><div class="rak">${(v/1000).toLocaleString("tr-TR")} bin TL</div><b>${t} aylık</b><span>yıllık ${(v*12/1000).toLocaleString("tr-TR")} bin TL</span></div>`).join("")}</div>`:""}
  </div></section>
- <section><div class="bb" data-h><small>GÖREREK SEÇİN</small><h3>Daireyi gezmeden<br><em>önce görün.</em></h3><i></i><p>Plandan seçin, içini gerçek fotoğraf ve videoyla inceleyin, sonra randevuyla yerinde görün.</p></div>
+ <section><div class="bb" data-h><i class="nl k"></i><i class="nl y"></i><i class="nl y"></i><img class="nq" src="img/q.webp" alt="" loading="lazy"><small>GÖREREK SEÇİN</small><h3>Daireyi gezmeden<br><em>önce görün.</em></h3><i></i><p>Plandan seçin, içini gerçek fotoğraf ve videoyla inceleyin, sonra randevuyla yerinde görün.</p></div>
  <div class="yol" data-h="grup">
-  <a href="#bina"><img src="img/k/g-yatak-1.jpg" alt="" loading="lazy"><div><em>01</em><b>Plan ve maket</b><span>Kat kat daireleri seçin</span></div></a>
-  <a href="tur.html?d=42"><img src="img/k/g-banyo-1.jpg" alt="" loading="lazy"><div><em>02</em><b>3D tur</b><span>Dairenin içinde dolaşın</span></div></a>
+  <a href="#bina"><img src="img/k/g-yatak-1.jpg" alt="" loading="lazy"><div><em>01</em><b>Kat planı</b><span>Kat kat daireleri seçin</span></div></a>
+  <a href="#daire-39" data-tur><img src="video/kart/salon.jpg" alt="" loading="lazy"><div><em>02</em><b>3B tur</b><span>Dairenin içinde dolaşın</span></div></a>
   <a href="#cevre/0"><img src="video/pera.jpg" alt="" loading="lazy"><div><em>03</em><b>Çevre</b><span>Drone çekimleriyle konum</span></div></a>
  </div></section>
- <section><div class="bb" data-h><small>SIKÇA SORULANLAR</small><h3>Merak <em>edilenler</em></h3><i></i></div>
+ <section><div class="bb" data-h><i class="nl k"></i><i class="nl y"></i><i class="nl y"></i><img class="nq" src="img/q.webp" alt="" loading="lazy"><small>SIKÇA SORULANLAR</small><h3>Merak <em>edilenler</em></h3><i></i></div>
  <div class="sss" data-h="grup">
   <details><summary>Daireler teslime hazır mı?</summary><p>Evet. Bina tamamlandı ve iskânı alındı; satılan dairelerde yaşam başladı.</p></details>
   <details><summary>Hangi daire tipleri var?</summary><p>1+1 ve 2+0 daireler var, ${f(en)} ile ${f(eb)} m² arasında. Her dairenin ölçülü planını sitede görebilirsiniz.</p></details>
@@ -410,40 +522,62 @@ function bolumler(top,sat){const k=A.tipler.map(t=>t.alan),en=Math.min(...k),eb=
   <details><summary>Fiyatları nasıl öğrenirim?</summary><p>Her dairenin sayfasında fiyat düğmesi var. Ya da doğrudan <a target="_blank" rel="noopener" href="${wa()}">WhatsApp'tan yazın</a>, aynı gün dönüş yaparız.</p></details>
   <details><summary>Daireyi yerinde görebilir miyim?</summary><p>Elbette. WhatsApp'tan uygun saatinizi yazın, gösterim randevusu ayarlayalım.</p></details>
  </div></section>
- <section class="cagri"><div class="bb" data-h><small>QTAHYA PLATINUM</small><h3>Size uygun daireyi<br><em>birlikte seçelim.</em></h3><i></i><p>Satıştaki ${top-sat} daireden bütçenize ve ihtiyacınıza uyanları hemen çıkaralım.</p></div>
+ <section class="cagri"><div class="bb"  data-h><img class="nq" src="img/q.webp" alt=""><small>QTAHYA PLATINUM</small><h3>Size uygun daireyi<br><em>birlikte seçelim.</em></h3><i></i><p>Satıştaki ${top-sat} daireden bütçenize ve ihtiyacınıza uyanları hemen çıkaralım.</p></div>
  <div class="dug" data-h="grup"><a class="ana" href="#bina">Daireleri keşfedin →</a><a class="ikinci" target="_blank" rel="noopener" href="${wa()}">WhatsApp: 0539 300 2407</a></div></section>
  <footer><img src="img/logo.png" alt="Qtahya Platinum Gayrimenkul"><span>${A.proje} ${A.blok} · Yıldırım Beyazıt Mah., Kütahya</span></footer>
  </div>`}
+const KART=[["bina","Bina","","#bina"],["salon","Salon","Daire 39 · temsili","#daire-39"],["pera","Konum","","#cevre/0"],["yatak","Yatak odası","Daire 40 · temsili","#daire-40"],["yol","Ulaşım","","#cevre/3"],["mutfak","Mutfak","Daire 40 · temsili","#daire-40"],["sehir","Şehir","","#cevre/4"],["balkon","Balkon","Daire 39 · temsili","#daire-39"]];
+const halka=()=>`<div class="halka" role="group" aria-label="Pera videoları"><i class="iz"></i><div class="yor">${KART.map(([v,a,n,h])=>`<a href="${h}" ${n?"data-tur":""} draggable="false"><video data-src="video/kart/${v}.mp4" poster="video/kart/${v}.jpg" muted loop playsinline preload="none"></video><img src="img/q.webp" alt=""><b>${a}${n?`<span>${n}</span>`:""}</b></a>`).join("")}</div></div>`;
+function halkaKur(g){
+  const h=g.querySelector(".halka"),yor=h.querySelector(".yor"),K=[...h.querySelectorAll("a")],N=K.length;let ac=0,a=0,hiz=0,son=0,sur=null,kay=0,ustte=0;
+  const ciz=()=>{const w=K[0].offsetWidth,R=w*1.46;yor.style.transform=`translateZ(${-R}px)`;K.forEach((e,i)=>{const t=a+i*360/N,c=Math.cos(t*Math.PI/180);e.style.transform=`rotateY(${t}deg) translateZ(${R}px)`;e.style.opacity=Math.max(0,Math.min(1,(c-.02)*3.2));const on=c>.1;e.style.pointerEvents=on?"":"none";if(e._on!==on){e._on=on;const v=e.firstChild;if(on&&!azHareket){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}})};
+  const don=z=>{if(!ac||g.hidden||g.classList.contains("kapa")||!h.isConnected){ac=0;return}const dt=Math.min(.05,(z-son)/1e3);son=z;if(!sur){hiz+=((ustte?0:-11)-hiz)*Math.min(1,dt*2.2);a+=hiz*dt}ciz();requestAnimationFrame(don)};
+  h.onpointerenter=e=>{if(e.pointerType==="mouse")ustte=1};h.onpointerleave=()=>{ustte=0};
+  h.addEventListener("focusin",e=>{const i=K.indexOf(e.target.closest("a"));if(i>=0&&e.target.matches(":focus-visible")){a=-i*360/N;hiz=0;ciz()}ustte=e.target.matches(":focus-visible")?1:0});h.addEventListener("focusout",()=>{ustte=0});
+  h.onpointerdown=e=>{sur={x:e.clientX,t:e.timeStamp};kay=0};
+  const tasi=e=>{if(!sur)return;const dx=e.clientX-sur.x,dt=Math.max(8,e.timeStamp-sur.t)/1e3;kay+=Math.abs(dx);a+=dx*.32;hiz=Math.max(-220,Math.min(220,dx*.32/dt));sur={x:e.clientX,t:e.timeStamp};if(azHareket)ciz()},birak=()=>{sur=null};
+  h.onpointermove=tasi;h.onpointerup=h.onpointercancel=birak;h.addEventListener("pointerleave",birak);h.addEventListener("click",e=>{if(kay>8)e.preventDefault()},true);
+  return on=>{if(!on){ac=0;K.forEach(e=>{e.firstChild.pause();e._on=undefined});return}if(ac)return;ac=1;K.forEach(e=>e._on=undefined);if(azHareket){ciz();return}son=performance.now();requestAnimationFrame(don)};
+}
+function yolKur(c,dar){   // kaydırdıkça ilerleyen drone kareleri; kareler sırayla iner, gelmeyenin yerine en yakını çizilir
+  const N=96,I=Array(N),x=c.getContext("2d");let h=0,o=0,cizili=-1,kos=0,sir=0;
+  const ciz=()=>{let i=Math.round(o);for(let q=0;q<N;q++){if(I[i-q]?.ok){i-=q;break}if(I[i+q]?.ok){i+=q;break}}const m=I[i];if(!m?.ok||cizili===i)return;cizili=i;if(c.width!==m.naturalWidth){c.width=m.naturalWidth;c.height=m.naturalHeight}x.drawImage(m,0,0)};
+  const don=()=>{const f=h-o;o=azHareket||Math.abs(f)<.3?h:o+f*.16;ciz();if(o!==h)requestAnimationFrame(don);else kos=0};
+  const S=[];for(const a of [16,8,4,2,1])for(let i=0;i<N;i+=a)if(!S.includes(i))S.push(i);
+  const indir=()=>{if(sir>=S.length||!c.isConnected)return;const i=S[sir++],m=new Image;m.decoding="async";m.onload=()=>{m.ok=1;cizili=-1;ciz();indir()};m.onerror=indir;I[i]=m;m.src=`img/yol/${dar?"d/":""}${String(i).padStart(2,"0")}.webp`};
+  if(!azHareket)for(let i=0;i<4;i++)indir();else{sir=N-1;S[N-1]=N-1;indir()}
+  return{git(p){h=Math.max(0,Math.min(1,p))*(N-1);if(!kos){kos=1;requestAnimationFrame(don)}}}
+}
 function giris(ac){
   const g=$("#giris");
   if(!ac){if(!g.hidden&&!g.classList.contains("kapa")){g.classList.add("kapa");g.querySelectorAll("video").forEach(v=>v.pause());clearInterval(giris.z);setTimeout(()=>{if(g.classList.contains("kapa"))g.hidden=true},1100)}return}
-  const sat=A.satilan.length,top=A.tipler.length*5,L=[["plan2d","Plan",`<img src="img/plan-temiz.png" alt="">`],["plan3","3D",`<img src="img/plan3d.webp" alt="">`],["arsa","Arsa",`<img src="img/giris-arsa.jpg" alt="">`],["tas","Pera",`<img src="img/giris-gunduz.jpg" alt="">`],["gece","Gece",`<img src="img/giris-gece.jpg" alt="">`],["ger","Gerçek",(d=>`<video src="video/giris-bina${d}.mp4" poster="video/giris-bina${d}.jpg" muted loop playsinline preload="auto"></video>`)(innerWidth<861?"-dik":"")]];
-  g.innerHTML=`<div class="pist"><div class="pin">${L.map((x,i)=>`<div class="kat ${x[0]}">${x[2]}</div>`).join("")}<i class="iskele"></i><div class="ust"><img src="img/logo.png" alt="Qtahya Platinum Gayrimenkul"></div><div class="kunye2">5 KAT · ${top} DAİRE<br>1+1 · 2+0<br>MÜTEAHHİT · TETA MÜHENDİSLİK</div>
+  const sat=A.satilan.length,top=A.tipler.length*5,L=[["yolda","Yol",`<canvas></canvas>`],["ger","Pera",`<img src="img/giris-3b${innerWidth<861?"-dik":""}.webp" alt="">`]];
+  g.innerHTML=`<div class="pist"><div class="pin">${L.map((x,i)=>`<div class="kat ${x[0]}">${x[2]}</div>`).join("")}<div class="neon" aria-hidden="true"><i class="nl a"></i><i class="nl b"></i><i class="nl c"></i><i class="nl d"></i><img class="nq q1" src="img/q.webp" alt=""></div>${halka()}<div class="ust"><img src="img/logo.png" alt="Qtahya Platinum Gayrimenkul"></div><div class="kunye2">5 KAT · ${top} DAİRE<br>1+1 · 2+0<br>MÜTEAHHİT · TETA MÜHENDİSLİK</div>
   <div class="ic ad bekle"><small>${A.proje.toLocaleUpperCase("tr")} · KÜTAHYA</small><h2>Şehrin adresi.<br><em>Platinum'un imzası.</em></h2><p>İskânı alındı, yaşam başladı. ${top} dairenin ${sat} tanesi satıldı; ${top-sat} daire satışta.</p><div class="sayac"><div><b data-n="5">0</b><span>kat</span></div><div><b data-n="${top}">0</b><span>daire</span></div><div><b data-n="${top-sat}">0</b><span>satışta</span></div></div><div class="dug"><a class="ana" href="#bina">Daireleri keşfedin →</a><a class="ikinci" target="_blank" rel="noopener" href="${wa()}">WhatsApp</a></div></div>
   <button class="atla">Geç</button><i class="ilerle"></i><ol aria-hidden="true">${L.map(x=>`<li>${x[1]}</li>`).join("")}</ol><span class="ipucu2">KAYDIRIN</span></div></div>${bolumler(top,sat)}`;
   g.hidden=false;g.classList.remove("kapa","son","yazi");g.scrollTop=0;g.querySelector(".kaydir").onclick=e=>{e.preventDefault();g.querySelector("#alt-neden").scrollIntoView({behavior:azHareket?"auto":"smooth"})};(window.hareket?window.hareket(g):addEventListener("load",()=>window.hareket?.(g),{once:true}));
-  const k=g.querySelectorAll(".kat"),li=g.querySelectorAll("li"),v=g.querySelector("video");let i=-1;
-  const pist=g.querySelector(".pist"),pin=g.querySelector(".pin"),isk=g.querySelector(".iskele"),il=g.querySelector(".ilerle"),ip=g.querySelector(".ipucu2"),dar=innerWidth<861;let son=-1,bek=0;
-  const yum=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+  const k=g.querySelectorAll(".kat"),li=g.querySelectorAll("li"),v=halkaKur(g);let i=-1;
+  const pist=g.querySelector(".pist"),pin=g.querySelector(".pin"),il=g.querySelector(".ilerle"),ip=g.querySelector(".ipucu2"),dar=innerWidth<861;let son=-1,bek=0;
+  const yk=yolKur(k[0].firstChild,dar);
   const ileri=()=>{bek=0;const run=Math.max(pist.offsetHeight-pin.offsetHeight,1),p=Math.min(Math.max(g.scrollTop/run,0),1);
-   const s=p<.1?0:p<.2?1:p<.3?2:p<.6?2.5:p<.74?3:p<.87?4:5,on=s===2.5?2:s,ad=s===2.5?3:s;
-   if(s!==son){k.forEach((x,j)=>x.classList.toggle("on",j===on));li.forEach((x,j)=>x.classList.toggle("on",j===ad));g.classList.toggle("son",s===5);if(s===5)v.play().catch(()=>{});else v.pause();if(s>=3)yaz();son=s}
-   const t=k[3];if(s===2.5){const b=yum((p-.3)/.3);t.classList.add("insa");t.style.clipPath=`inset(${((1-b)*100).toFixed(2)}% 0 0 0)`;isk.style.setProperty("--y",(t.offsetTop+(1-b)*t.offsetHeight).toFixed(1)+"px");isk.classList.toggle("on",b>.01&&b<.99)}else{t.classList.remove("insa");t.style.clipPath="";isk.classList.remove("on")}
+   const s=p<.82?0:1;
+   if(s!==son){k.forEach((x,j)=>x.classList.toggle("on",j===s||j===0));li.forEach((x,j)=>x.classList.toggle("on",j===s));g.classList.toggle("son",s===1);g.classList.toggle("yolcu",s===0);v(s===1);if(s===1)yaz();son=s}
+   yk.git((p-.02)/.8);
    pin.style.setProperty("--z",(1.08-.06*Math.min(p/.6,1)).toFixed(4));il.style.transform=`scaleX(${p.toFixed(4)})`;ip.classList.toggle("git",p>.03)};
   g.onscroll=()=>{if(!bek){bek=1;requestAnimationFrame(ileri)}};
   const yz=g.querySelector(".ic");let acik=0;const yaz=()=>{if(acik)return;acik=1;g.classList.add("yazi");yz.classList.remove("bekle");yz.querySelectorAll("[data-n]").forEach(b=>{const n=+b.dataset.n,t0=performance.now();const ad=s=>{const p=Math.min((s-t0)/1400,1);b.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(ad)};azHareket?b.textContent=n:requestAnimationFrame(ad)})};
-  const sona=d=>{const run=pist.offsetHeight-pin.offsetHeight;g.scrollTo({top:run*.9,behavior:d?"smooth":"auto"})};
+  const sona=d=>{const run=pist.offsetHeight-pin.offsetHeight;g.scrollTo({top:run*.93,behavior:d?"smooth":"auto"})};
   g.querySelector(".atla").onclick=()=>sona(!azHareket);
   clearInterval(giris.z);ileri();if(azHareket)requestAnimationFrame(()=>sona(0))
 }
 function yol(){
-  const h=decodeURIComponent(location.hash);let m;
+  let h=location.hash,m;try{h=decodeURIComponent(h)}catch{h=""}
   if(!azHareket){const s=$("#supur");s.classList.remove("on");void s.offsetWidth;s.classList.add("on")}
-  giris(/^(#giris)?$/.test(h));
+  giris(/^(#giris)?$/.test(h));b3ip(0);if(!/^#bina/.test(h))b3?.then?.(b=>b?.duraklat(true));
   if((m=h.match(/^#daire-(\d+)\/(\d+)\/(\d+)$/))&&m[1]>0&&m[1]<46)oda(+m[1],+m[2],+m[3]);
   else if((m=h.match(/^#daire-(\d+)$/))&&m[1]>0&&m[1]<46)daire(+m[1]);
   else if(m=h.match(/^#cevre(?:\/(\d+))?$/))cevre(+(m[1]||0));
-  else if(m=h.match(/^#kat-([1-5])$/))kat(+m[1]);else bina();
+  else if(m=h.match(/^#kat-([1-5])$/))kat(+m[1]);else bina(+(h.match(/^#bina\/([1-5])$/)?.[1]||0));
   onceki=/^#daire-\d+\//.test(h)?"oda":/^#daire/.test(h)?"daire":/^#kat/.test(h)?"kat":/^#cevre/.test(h)?"cevre":"bina";
   yan.scrollTop=0;
 }
