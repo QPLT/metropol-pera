@@ -316,12 +316,13 @@ aside p{color:var(--s)}
 #giris:not(.son) .pin::after{background:linear-gradient(180deg,#050c1a99 0,transparent 18%,transparent 80%,#050c1ab0)}
 @media(max-width:860px){#giris .pist{height:calc(100dvh + 320dvh)}#giris:not(.son) .pin::after{background:linear-gradient(180deg,#050c1a99 0,transparent 16%,transparent 84%,#050c1ab0)}#sahne .arac{gap:6px;padding:10px 8px}#sahne .arac .dg,#sahne .arac .seg button{padding:0 9px;font-size:13px}}
 #giris .neon .q1{transition:opacity .6s,scale .8s}#giris.yolcu .neon .q1{scale:.42;translate:0 34%}#giris.yolcu .kunye2{opacity:0}
+.kart .ornek{position:absolute;left:12px;top:12px;padding:6px 12px;border-radius:99px;background:rgba(10,18,34,.86);color:#f1dfa8;font:600 12px/1 Poppins,sans-serif;font-style:normal}
 </style></head><body>
 <div id="acilis" aria-hidden="true" hidden><img src="img/q.webp" alt=""><p></p></div>
 <section id="giris" hidden aria-label="Metropol Pera"></section>
 <header><i id="supur"></i><a href="#giris" aria-label="Başa dön"><img src="img/logo.png" alt="Qtahya Platinum Gayrimenkul"></a><strong id="marka"></strong><nav aria-label="Adımlar" id="nav"></nav></header>
 <main id="sahne"></main><aside id="yan" aria-live="polite"></aside>
-<script src="ayarlar.js"></script>
+<script src="ayarlar.js?v=2"></script>
 <script src="js/hareket.min.js" defer></script>
 <script>
 const ALTIN=`<defs><linearGradient id="altin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e4ac"/><stop offset=".5" stop-color="#d6ae60"/><stop offset="1" stop-color="#a07634"/></linearGradient><linearGradient id="isik" x1="0" x2="1"><stop offset="0" stop-color="#d6ae60" stop-opacity="0"/><stop offset=".55" stop-color="#f6e4ac"/><stop offset="1" stop-color="#d6ae60" stop-opacity="0"/></linearGradient><filter id="parla" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs>`;
@@ -431,20 +432,20 @@ function kat(k){
 const tl=x=>x.toLocaleString("tr-TR")+" TL";
 function yanDaire(d,ac){
   yan.innerHTML=`<div><h1>Daire ${d.no}</h1><p>${d.kat}. kat, ${d.t.tip}, ${m2(d.t.alan)}${d.sat?". Bu daire satıldı.":""}</p>${!d.sat&&A.kira?.[d.t.tip]?`<p class="kira"><span>Kira getirisi</span><b>aylık ${tl(A.kira[d.t.tip])}</b><em>yıllık ${tl(A.kira[d.t.tip]*12)}</em></p>`:""}</div>
-  <ul class="liste">${d.t.oda.map((o,i)=>{const v=A.gorsel[o[2]],ic=`<b>${o[0]}</b><span class="sag">${m2(o[1])}</span>`;return`<li>${v?`<button data-i="${i}" class="${ac===i?"on":""}">${ic}</button>`:`<div data-i="${i}">${ic}</div>`}</li>`}).join("")}</ul>
+  <ul class="liste">${d.t.oda.map((o,i)=>{const v=GOR(d,o),ic=`<b>${o[0]}</b><span class="sag">${m2(o[1])}</span>`;return`<li>${v?`<button data-i="${i}" class="${ac===i?"on":""}">${ic}</button>`:`<div data-i="${i}">${ic}</div>`}</li>`}).join("")}</ul>
   ${d.sat?`<button class="wa ilan" id="diger">${d.kat}. kattaki diğer dairelere bakın</button>`:`<a class="wa ana" target="_blank" rel="noopener" href="${wa(d)}">Daire ${d.no} fiyatını WhatsApp'tan sorun</a>`}
   ${IC360[d.no]?`<button class="wa ilan" id="ic360">3B turda gezin</button>`:""}
   <button class="wa ilan" id="gtur">Örnek daireyi izleyin</button>
   ${(A.ilan[d.no]||(!A.satilan.includes(d.no)&&A.ilan["*"]))?`<a class="wa ilan" target="_blank" rel="noopener" href="${A.ilan[d.no]||A.ilan["*"]}">Sahibinden ilanını açın</a>`:""}
   ${dvid(d.no)?`<button class="wa ilan" id="izle">Dairenin videosunu izleyin</button>`:""}
-  <p style="font-size:14px">${d.t.render?"Fotoğraflar ve tasarım görselleri bu daire tipine aittir.":"Fotoğraflar ve tasarım görselleri 49,5 m²'lik daireye aittir; bu dairede eşyalar aynı, yerleşim farklıdır."} Ölçüler etüt planından alınmıştır.</p>`;
+  <p style="font-size:14px">${A.takim?.[d.no]?(ORTAK(d.no).length>1?`Gerçek fotoğraflar; aynı tipteki ${ORTAK(d.no).join(", ")} numaralı daireler için ortaktır.`:"Fotoğraflar bu daireye ait gerçek fotoğraflardır."):d.t.render?"Fotoğraflar ve tasarım görselleri aynı tipteki örnek daireye aittir.":"Fotoğraflar ve tasarım görselleri 49,5 m²'lik örnek daireye aittir; bu dairede eşyalar aynı, yerleşim farklıdır."} Ölçüler etüt planından alınmıştır.</p>`;
   if(d.sat)$("#diger").onclick=()=>git("#kat-"+d.kat);
   $("#gtur").onclick=()=>oynat(null,"video/gercek-tur.mp4",d.t.render?"Daire "+d.no+" tipi · gerçek tur":"Pera iç tasarım turu · örnek daire");
   if($("#izle"))$("#izle").onclick=()=>oynat(d.no);
   if(turAc&&$("#ic360"))setTimeout(()=>$("#ic360")?.click(),60);turAc=0;
   if($("#ic360"))$("#ic360").onclick=()=>import("./js/ic360.min.js?v=8").then(m=>m.panoAc({baslik:"Daire "+d.no+" · "+d.t.tip+" · "+m2(d.t.alan),not:"temsili",t:Math.abs(IC360[d.no]),ters:IC360[d.no]<0,kapan(){}})).catch(()=>{if($("#ic360"))$("#ic360").textContent="3B tur açılamadı, yeniden deneyin"});
 }
-let turAc=0;if(/\/3b$/.test(location.hash)){turAc=1;history.replaceState(null,"",location.hash.slice(0,-3))}addEventListener("click",e=>{turAc=e.target.closest?.("a[data-tur]")&&!e.defaultPrevented?1:0});const IC360={10:1,19:1,37:1,39:2,40:3,18:-1,27:-1,45:-1};const dvid=no=>A.video[no]||A.video["*"];
+let turAc=0;if(/\/3b$/.test(location.hash)){turAc=1;history.replaceState(null,"",location.hash.slice(0,-3))}addEventListener("click",e=>{turAc=e.target.closest?.("a[data-tur]")&&!e.defaultPrevented?1:0});const ORTAK=no=>Object.keys(A.takim).filter(n=>A.takim[n]===A.takim[no]);const KENDI=(d,o)=>{const t=A.takim?.[d.no],k=o[2]||(o[0]==="Giyinme"?"giyinme":""),n=t&&A.takimFoto[t][k];return n?Array.from({length:n},(_,i)=>({d:`d${t}-${k}-${i+1}`})):null},GOR=(d,o)=>KENDI(d,o)||A.gorsel[o[2]];const IC360={10:1,19:1,37:1,39:2,40:3,18:-1,27:-1,45:-1};const dvid=no=>A.video[no]||A.video["*"];
 function oynat(no,v=dvid(no),baslik="Daire "+no+" videosu"){
   if(!v)return;const onceOdak=document.activeElement,o=document.createElement("div");o.id="oynat";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label",baslik);
   o.innerHTML=`<video src="${v}" controls autoplay playsinline></video><button>Kapat</button>`;document.body.append(o);
@@ -454,27 +455,27 @@ function daire(no){
   const d=bilgi(no);son={kat:d.kat,no};nav("Daire");sahne.className="plan tek"+(uc?" uc":"")+(onceki?" gir":"");
   const sn=nok(d.t.sinir),b=kutu(sn),p=uc?44:26,fs=Math.max(b[2]-b[0],b[3]-b[1])/30;
   sahne.innerHTML=`<svg viewBox="${b[0]-p} ${b[1]-p} ${b[2]-b[0]+2*p} ${b[3]-b[1]+2*p}">${uc?`<image href="img/plan3d.webp" width="1920" height="1179.5"/><path d="M-2000 -2000H4000V4000H-2000Z M${sn.split(" ").join("L")}Z" fill="#0c1525" fill-opacity=".84" fill-rule="evenodd"/>`:`<defs><clipPath id="u"><polygon points="${sn}"/></clipPath></defs><image href="img/plan.png" width="1600" height="1131.3" clip-path="url(#u)"/><polygon points="${sn}" fill="none" stroke="#101b2e" stroke-width="5" stroke-linejoin="round"/>`}
-  ${d.t.oda.map((o,i)=>{const v=A.gorsel[o[2]],q=o[3],[tx,ty]=N(q[0]+q[2]/2,q[1]+q[3]/2);return`<polygon class="od ${v?"git":""}" data-i="${i}" ${v?`tabindex="0" role="button" aria-label="${o[0]} görsellerini aç"`:""} points="${nok(kose(q))}"/>${uc?`<g class="ad"><text x="${tx}" y="${ty+fs*.35}" font-size="${fs}" stroke-width="${fs*.28}">${o[0]}</text></g>`:""}`}).join("")}</svg>
+  ${d.t.oda.map((o,i)=>{const v=GOR(d,o),q=o[3],[tx,ty]=N(q[0]+q[2]/2,q[1]+q[3]/2);return`<polygon class="od ${v?"git":""}" data-i="${i}" ${v?`tabindex="0" role="button" aria-label="${o[0]} görsellerini aç"`:""} points="${nok(kose(q))}"/>${uc?`<g class="ad"><text x="${tx}" y="${ty+fs*.35}" font-size="${fs}" stroke-width="${fs*.28}">${o[0]}</text></g>`:""}`}).join("")}</svg>
   <div class="arac"><button class="dg" id="geri">${d.kat}. kat planına dön</button>${secim()}</div>`;secimBag(()=>daire(no));
   $("#geri").onclick=()=>git("#kat-"+d.kat);
   yanDaire(d);odaBag(d);
 }
-function odaBag(d){document.querySelectorAll("[data-i]").forEach(e=>{const i=+e.dataset.i;if(A.gorsel[d.t.oda[i][2]])tus(e,()=>e.closest("aside")||!sahne.querySelector("svg .od")?dal(sahne.querySelector(`[data-i="${i}"]`),`#daire-${d.no}/${i}/0`):kart(d,i))});esle()}
+function odaBag(d){document.querySelectorAll("[data-i]").forEach(e=>{const i=+e.dataset.i;if(GOR(d,d.t.oda[i]))tus(e,()=>e.closest("aside")||!sahne.querySelector("svg .od")?dal(sahne.querySelector(`[data-i="${i}"]`),`#daire-${d.no}/${i}/0`):kart(d,i))});esle()}
 function kart(d,i){
-  const o=d.t.oda[i],g=(A.gercek[o[2]]||A.gorsel[o[2]])[0],h=`#daire-${d.no}/${i}/0`;sahne.querySelector(".kart")?.remove();
+  const o=d.t.oda[i],oz=KENDI(d,o),g=(oz||A.gercek[o[2]]||A.gorsel[o[2]])[0],h=`#daire-${d.no}/${i}/0`;sahne.querySelector(".kart")?.remove();
   sahne.querySelectorAll(".od.sec").forEach(x=>x.classList.remove("sec"));sahne.querySelector(`svg [data-i="${i}"]`)?.classList.add("sec");
-  sahne.insertAdjacentHTML("beforeend",`<div class="kart" role="dialog" aria-label="${o[0]}"><button class="x" aria-label="Kapat">×</button><div class="foto"><img src="img/k/${g.d}.jpg" alt="${o[0]}"><img class="fil" src="img/q.webp" alt=""></div><div class="kb"><div><small>DAİRE ${d.no} · ${d.kat}. KAT</small><b>${o[0]}</b><span>${m2(o[1])}</span></div><button class="ana">Odayı gezin →</button></div></div>`);
+  sahne.insertAdjacentHTML("beforeend",`<div class="kart" role="dialog" aria-label="${o[0]}"><button class="x" aria-label="Kapat">×</button><div class="foto"><img src="img/k/${g.d}.jpg" alt="${o[0]}"><img class="fil" src="img/q.webp" alt="">${oz?"":`<em class="ornek">Örnek daire</em>`}</div><div class="kb"><div><small>DAİRE ${d.no} · ${d.kat}. KAT</small><b>${o[0]}</b><span>${m2(o[1])}</span></div><button class="ana">Odayı gezin →</button></div></div>`);
   const k=sahne.querySelector(".kart"),kapa=()=>{k.classList.add("git");sahne.querySelectorAll(".od.sec").forEach(x=>x.classList.remove("sec"));setTimeout(()=>k.remove(),300)};
   k.querySelector(".x").onclick=kapa;k.querySelector(".ana").onclick=()=>{k.remove();dal(sahne.querySelector(`svg [data-i="${i}"]`),h)};k.querySelector(".foto").onclick=k.querySelector(".ana").onclick;k.querySelector(".ana").focus();
 }
 function oda(no,i,f){
-  const d=bilgi(no),o=d.t.oda[i],tas=o&&A.gorsel[o[2]];if(!tas)return daire(no);
-  const ger=A.gercek[o[2]],g=mod==="tasarim"||!ger?tas:ger;
+  const d=bilgi(no),o=d.t.oda[i],oz=o&&KENDI(d,o),tas=o&&(oz||A.gorsel[o[2]]);if(!tas)return daire(no);
+  const ger=oz||A.gercek[o[2]],g=mod==="tasarim"||!ger?tas:ger;
   f=(f+g.length)%g.length;son={kat:d.kat,no};nav("Daire");sahne.className="oda"+(onceki&&onceki!=="oda"?" gir":"");
   const eski=!azHareket&&onceki==="oda"&&sahne.querySelector(":scope>img");
   const r=g[f],b=bos&&r.bos,kr=mod==="kars"&&r.es,kaynak=n=>`src="img/${n}.jpg" srcset="img/k/${n}.jpg 1400w, img/${n}.jpg 2800w" sizes="(max-width:860px) 100vw, 75vw"`;
   sahne.innerHTML=`${kr?`<div class="kars" style="inset:0;width:100%;height:100%;--p:${yer}%"><img alt="${o[0]}, gerçek fotoğraf" ${kaynak(r.d)}><img class="ust" alt="${o[0]}, tasarım görseli" ${kaynak(r.es)}><i></i><input type="range" min="0" max="100" step="0.5" value="${yer}" aria-label="Tasarım ve gerçek arasında kaydırın"><span style="left:16px">Tasarım</span><span style="right:16px">Gerçek</span></div>`:`<img alt="${o[0]}${b?", eşyasız":""}" src="img/${b?r.bos:r.d}.jpg" srcset="img/k/${b?r.bos:r.d}.jpg 1400w, img/${b?r.bos:r.d}.jpg 2820w" sizes="(max-width:860px) 100vw, 75vw">`}
-  <div class="arac"><button class="dg" id="geri">Plan</button>${ger?`<div class="seg"><button data-m="gercek" aria-pressed="${mod==="gercek"||mod==="kars"&&!kr}">Gerçek</button><button data-m="tasarim" aria-pressed="${mod==="tasarim"}">Tasarım</button>${ger.some(x=>x.es)?`<button data-m="kars" aria-pressed="${!!kr}">Karşılaştır</button>`:""}</div>`:""}${g.length>1?`<button class="dg" id="on" aria-label="Önceki açı">Önceki</button><button class="dg" id="so" aria-label="Sonraki açı">Sonraki</button>`:""}${r.bos?`<div class="seg"><button data-b="0" aria-pressed="${!bos}">Eşyalı</button><button data-b="1" aria-pressed="${bos}">Boş</button></div>`:""}<span class="not">${g.length>1&&!kr?`${f+1}/${g.length}, `:""}${kr?"tasarım ve gerçek":g===ger?"gerçek fotoğraf":"tasarım görseli"}</span></div>`;
+  <div class="arac"><button class="dg" id="geri">Plan</button>${ger&&!oz?`<div class="seg"><button data-m="gercek" aria-pressed="${mod==="gercek"||mod==="kars"&&!kr}">Gerçek</button><button data-m="tasarim" aria-pressed="${mod==="tasarim"}">Tasarım</button>${ger.some(x=>x.es)?`<button data-m="kars" aria-pressed="${!!kr}">Karşılaştır</button>`:""}</div>`:""}${g.length>1?`<button class="dg" id="on" aria-label="Önceki açı">Önceki</button><button class="dg" id="so" aria-label="Sonraki açı">Sonraki</button>`:""}${r.bos?`<div class="seg"><button data-b="0" aria-pressed="${!bos}">Eşyalı</button><button data-b="1" aria-pressed="${bos}">Boş</button></div>`:""}<span class="not">${g.length>1&&!kr?`${f+1}/${g.length}, `:""}${oz?(ORTAK(no).length>1?"aynı tip daire, gerçek fotoğraf":`Daire ${no}, gerçek fotoğraf`):"örnek daire, "+(kr?"tasarım ve gerçek":g===ger?"gerçek fotoğraf":"tasarım görseli")}</span></div>`;
   $("#geri").onclick=()=>git("#daire-"+no);
   if(eski&&!kr){eski.className="solan";eski.style.animation="";sahne.insertBefore(eski,sahne.querySelector(".arac"));setTimeout(()=>eski.remove(),750)}
   if(r.tv&&!kr&&dvid(no)){const[x,y,w,h]=r.tv;sahne.insertAdjacentHTML("beforeend",`<svg class="tvk" viewBox="0 0 2800 2100" preserveAspectRatio="xMidYMid slice" style="pointer-events:none"><g class="tv" tabindex="0" role="button" aria-label="Dairenin videosunu izleyin" style="pointer-events:auto"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18"/><text x="${x+w/2}" y="${y+h/2+18}">▶ Videoyu izle</text></g></svg>`);tus(sahne.querySelector(".tv"),()=>oynat(no))}
@@ -487,7 +488,7 @@ function oda(no,i,f){
   const gec=s=>{let n=s;if(kr)while(!g[(f+n+g.length*9)%g.length].es)n+=s;location.replace(`#daire-${no}/${i}/${(f+n+g.length*9)%g.length}`)};
   if($("#on")){$("#on").onclick=()=>gec(-1);$("#so").onclick=()=>gec(1)}
   sahne.querySelectorAll("[data-b]").forEach(x=>x.onclick=()=>{bos=!!+x.dataset.b;oda(no,i,f)});
-  yanDaire(d,i);document.querySelectorAll("[data-i]").forEach(e=>{const j=+e.dataset.i;if(A.gorsel[d.t.oda[j][2]])tus(e,()=>git(`#daire-${no}/${j}/0`))});
+  yanDaire(d,i);document.querySelectorAll("[data-i]").forEach(e=>{const j=+e.dataset.i;if(GOR(d,d.t.oda[j]))tus(e,()=>git(`#daire-${no}/${j}/0`))});
 }
 function cevre(n){
   nav("Çevre");const c=A.cevre[n]||A.cevre[n=0];sahne.className="cevre";

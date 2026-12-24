@@ -54,6 +54,15 @@ window.AYAR = {
     balkon: [ {d:"g-balkon-1"}, {d:"g-balkon-2"}, {d:"g-balkon-3"}, {d:"g-balkon-4"}, {d:"g-balkon-5"} ]
   },
 
+  // Dairelerin kendi fotoğrafları. takim: daire numarası -> fotoğraf takımı. Sayılar odadaki fotoğraf adedi (img/d1-salon-1.jpg ...).
+  // Burada olmayan dairelerde örnek dairenin fotoğrafları "örnek daire" yazısıyla görünür.
+  takim: { 10: 1, 19: 1, 37: 1, 39: 2, 40: 3 },
+  takimFoto: {
+    1: { salon: 5, yatak: 5, giyinme: 2, banyo: 2, balkon: 2 },
+    2: { salon: 3, mutfak: 5, yatak: 3, banyo: 3, balkon: 4 },
+    3: { salon: 5, yatak: 4, giyinme: 2, banyo: 2, balkon: 2 }
+  },
+
   // Çevre bölümü: video klasöründeki drone çekimleri. [dosya, başlık, açıklama]
   cevre: [
     ["pera","Konum","Bina tamamlandı, iskân alındı, yaşam başladı."],
