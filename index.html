@@ -323,6 +323,7 @@ aside p{color:var(--s)}
 <header><i id="supur"></i><a href="#giris" aria-label="Başa dön"><img src="img/logo.png" alt="Qtahya Platinum Gayrimenkul"></a><strong id="marka"></strong><nav aria-label="Adımlar" id="nav"></nav></header>
 <main id="sahne"></main><aside id="yan" aria-live="polite"></aside>
 <script src="ayarlar.js?v=2"></script>
+<script src="js/gecmis.js?v=1"></script>
 <script src="js/hareket.min.js" defer></script>
 <script>
 const ALTIN=`<defs><linearGradient id="altin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e4ac"/><stop offset=".5" stop-color="#d6ae60"/><stop offset="1" stop-color="#a07634"/></linearGradient><linearGradient id="isik" x1="0" x2="1"><stop offset="0" stop-color="#d6ae60" stop-opacity="0"/><stop offset=".55" stop-color="#f6e4ac"/><stop offset="1" stop-color="#d6ae60" stop-opacity="0"/></linearGradient><filter id="parla" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs>`;
@@ -356,7 +357,7 @@ function cek(k){
 let gece=false,bos=false,mod="gercek",yer=50,son={kat:null,no:null};
 const m2=n=>String(n).replace(".",",")+" m²";
 const bilgi=no=>({no,kat:Math.ceil(no/9),t:A.tipler[(no-1)%9],sat:A.satilan.includes(no)});
-const git=h=>location.hash=h;
+const git=h=>Gecmis.git(h);
 const kutu=s=>{const p=s.split(" ").map(q=>q.split(",").map(Number)),x=p.map(q=>q[0]),y=p.map(q=>q[1]);return[Math.min(...x),Math.min(...y),Math.max(...x),Math.max(...y)]};
 const wa=d=>`https://wa.me/${A.whatsapp}?text=${encodeURIComponent(d?`Merhaba, ${A.proje} ${A.blok} ${d.kat}. kat, daire ${d.no} (${d.t.tip}, ${m2(d.t.alan)}) için fiyat bilgisi almak istiyorum.`:`Merhaba, ${A.proje} ${A.blok} hakkında bilgi almak istiyorum.`)}`;
 const tus=(el,f)=>{el.addEventListener("click",f);el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}})};
@@ -443,13 +444,13 @@ function yanDaire(d,ac){
   $("#gtur").onclick=()=>oynat(null,"video/gercek-tur.mp4",d.t.render?"Daire "+d.no+" tipi · gerçek tur":"Pera iç tasarım turu · örnek daire");
   if($("#izle"))$("#izle").onclick=()=>oynat(d.no);
   if(turAc&&$("#ic360"))setTimeout(()=>$("#ic360")?.click(),60);turAc=0;
-  if($("#ic360"))$("#ic360").onclick=()=>import("./js/ic360.min.js?v=8").then(m=>m.panoAc({baslik:"Daire "+d.no+" · "+d.t.tip+" · "+m2(d.t.alan),not:"temsili",t:Math.abs(IC360[d.no]),ters:IC360[d.no]<0,kapan(){}})).catch(()=>{if($("#ic360"))$("#ic360").textContent="3B tur açılamadı, yeniden deneyin"});
+  if($("#ic360"))$("#ic360").onclick=()=>import("./js/ic360.min.js?v=8").then(m=>{const p=Gecmis.ac(()=>$("#pano")?.close());m.panoAc({baslik:"Daire "+d.no+" · "+d.t.tip+" · "+m2(d.t.alan),not:"temsili",t:Math.abs(IC360[d.no]),ters:IC360[d.no]<0,kapan:p})}).catch(()=>{if($("#ic360"))$("#ic360").textContent="3B tur açılamadı, yeniden deneyin"});
 }
 let turAc=0;if(/\/3b$/.test(location.hash)){turAc=1;history.replaceState(null,"",location.hash.slice(0,-3))}addEventListener("click",e=>{turAc=e.target.closest?.("a[data-tur]")&&!e.defaultPrevented?1:0});const ORTAK=no=>Object.keys(A.takim).filter(n=>A.takim[n]===A.takim[no]);const KENDI=(d,o)=>{const t=A.takim?.[d.no],k=o[2]||(o[0]==="Giyinme"?"giyinme":""),n=t&&A.takimFoto[t][k];return n?Array.from({length:n},(_,i)=>({d:`d${t}-${k}-${i+1}`})):null},GOR=(d,o)=>KENDI(d,o)||A.gorsel[o[2]];const IC360={10:1,19:1,37:1,39:2,40:3,18:-1,27:-1,45:-1};const dvid=no=>A.video[no]||A.video["*"];
 function oynat(no,v=dvid(no),baslik="Daire "+no+" videosu"){
   if(!v)return;const onceOdak=document.activeElement,o=document.createElement("div");o.id="oynat";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label",baslik);
   o.innerHTML=`<video src="${v}" controls autoplay playsinline></video><button>Kapat</button>`;document.body.append(o);
-  const k=()=>{o.remove();removeEventListener("keydown",e);if(onceOdak?.isConnected)onceOdak.focus()},e=x=>{if(x.key==="Escape")k()};o.querySelector("button").onclick=k;o.onclick=x=>{if(x.target===o)k()};addEventListener("keydown",e);o.querySelector("button").focus();
+  const sil=()=>{o.remove();removeEventListener("keydown",e);if(onceOdak?.isConnected)onceOdak.focus()},bitti=Gecmis.ac(sil),k=()=>{sil();bitti()},e=x=>{if(x.key==="Escape")k()};o.querySelector("button").onclick=k;o.onclick=x=>{if(x.target===o)k()};addEventListener("keydown",e);o.querySelector("button").focus();
 }
 function daire(no){
   const d=bilgi(no);son={kat:d.kat,no};nav("Daire");sahne.className="plan tek"+(uc?" uc":"")+(onceki?" gir":"");
@@ -462,11 +463,11 @@ function daire(no){
 }
 function odaBag(d){document.querySelectorAll("[data-i]").forEach(e=>{const i=+e.dataset.i;if(GOR(d,d.t.oda[i]))tus(e,()=>e.closest("aside")||!sahne.querySelector("svg .od")?dal(sahne.querySelector(`[data-i="${i}"]`),`#daire-${d.no}/${i}/0`):kart(d,i))});esle()}
 function kart(d,i){
-  const o=d.t.oda[i],oz=KENDI(d,o),g=(oz||A.gercek[o[2]]||A.gorsel[o[2]])[0],h=`#daire-${d.no}/${i}/0`;sahne.querySelector(".kart")?.remove();
+  const o=d.t.oda[i],oz=KENDI(d,o),g=(oz||A.gercek[o[2]]||A.gorsel[o[2]])[0],h=`#daire-${d.no}/${i}/0`;const acikti=sahne.querySelector(".kart:not(.git)");sahne.querySelectorAll(".kart").forEach(x=>x.remove());
   sahne.querySelectorAll(".od.sec").forEach(x=>x.classList.remove("sec"));sahne.querySelector(`svg [data-i="${i}"]`)?.classList.add("sec");
   sahne.insertAdjacentHTML("beforeend",`<div class="kart" role="dialog" aria-label="${o[0]}"><button class="x" aria-label="Kapat">×</button><div class="foto"><img src="img/k/${g.d}.jpg" alt="${o[0]}"><img class="fil" src="img/q.webp" alt="">${oz?"":`<em class="ornek">Örnek daire</em>`}</div><div class="kb"><div><small>DAİRE ${d.no} · ${d.kat}. KAT</small><b>${o[0]}</b><span>${m2(o[1])}</span></div><button class="ana">Odayı gezin →</button></div></div>`);
-  const k=sahne.querySelector(".kart"),kapa=()=>{k.classList.add("git");sahne.querySelectorAll(".od.sec").forEach(x=>x.classList.remove("sec"));setTimeout(()=>k.remove(),300)};
-  k.querySelector(".x").onclick=kapa;k.querySelector(".ana").onclick=()=>{k.remove();dal(sahne.querySelector(`svg [data-i="${i}"]`),h)};k.querySelector(".foto").onclick=k.querySelector(".ana").onclick;k.querySelector(".ana").focus();
+  const k=sahne.querySelector(".kart"),kapa=()=>{k.classList.add("git");sahne.querySelectorAll(".od.sec").forEach(x=>x.classList.remove("sec"));setTimeout(()=>k.remove(),300)};k.kapa=kapa;const ilk=acikti?.ilk||{};k.ilk=ilk;ilk.k=k;if(!acikti)ilk.bitti=Gecmis.ac(()=>{if(ilk.k.isConnected&&!ilk.k.classList.contains("git"))ilk.k.kapa()});
+  k.querySelector(".x").onclick=()=>{kapa();ilk.bitti()};k.onkeydown=e=>{if(e.key==="Escape"){kapa();ilk.bitti()}};k.querySelector(".ana").onclick=()=>{k.remove();dal(sahne.querySelector(`svg [data-i="${i}"]`),h)};k.querySelector(".foto").onclick=k.querySelector(".ana").onclick;k.querySelector(".ana").focus();
 }
 function oda(no,i,f){
   const d=bilgi(no),o=d.t.oda[i],oz=o&&KENDI(d,o),tas=o&&(oz||A.gorsel[o[2]]);if(!tas)return daire(no);
@@ -484,8 +485,8 @@ function oda(no,i,f){
   // karsilastirmada yalnizca esi olan acilar arasinda gezilir
   sahne.querySelectorAll("[data-m]").forEach(x=>x.onclick=()=>{const m=x.dataset.m,eski=g===ger?r:null;mod=m;let n=0;
     if(m==="kars")n=eski&&eski.es?f:ger.findIndex(q=>q.es);else if(m==="gercek"&&eski)n=f;
-    if(n===f)oda(no,i,f);else location.replace(`#daire-${no}/${i}/${n}`)});
-  const gec=s=>{let n=s;if(kr)while(!g[(f+n+g.length*9)%g.length].es)n+=s;location.replace(`#daire-${no}/${i}/${(f+n+g.length*9)%g.length}`)};
+    if(n===f)oda(no,i,f);else git(`#daire-${no}/${i}/${n}`)});
+  const gec=s=>{let n=s;if(kr)while(!g[(f+n+g.length*9)%g.length].es)n+=s;git(`#daire-${no}/${i}/${(f+n+g.length*9)%g.length}`)};
   if($("#on")){$("#on").onclick=()=>gec(-1);$("#so").onclick=()=>gec(1)}
   sahne.querySelectorAll("[data-b]").forEach(x=>x.onclick=()=>{bos=!!+x.dataset.b;oda(no,i,f)});
   yanDaire(d,i);document.querySelectorAll("[data-i]").forEach(e=>{const j=+e.dataset.i;if(GOR(d,d.t.oda[j]))tus(e,()=>git(`#daire-${no}/${j}/0`))});
@@ -494,9 +495,9 @@ function cevre(n){
   nav("Çevre");const c=A.cevre[n]||A.cevre[n=0];sahne.className="cevre";
   sahne.innerHTML=`<video src="video/${c[0]}.mp4" poster="video/${c[0]}.jpg" muted loop playsinline ${azHareket?"":"autoplay"} aria-label="${c[1]}, drone çekimi"></video><div class="arac"><button class="dg" id="dur">${azHareket?"Oynat":"Durdur"}</button><button class="dg" id="on">Önceki</button><button class="dg" id="so">Sonraki</button><span class="not">${n+1}/${A.cevre.length}, drone çekimi</span></div>`;
   const v=sahne.querySelector("video"),db=$("#dur"),y=()=>db.textContent=v.paused?"Oynat":"Durdur";v.muted=true;v.onplay=v.onpause=y;$("#dur").onclick=()=>v.paused?v.play():v.pause();
-  const L=A.cevre.length,gec=s=>location.replace("#cevre/"+(n+s+L)%L);$("#on").onclick=()=>gec(-1);$("#so").onclick=()=>gec(1);
+  const L=A.cevre.length,gec=s=>git("#cevre/"+(n+s+L)%L);$("#on").onclick=()=>gec(-1);$("#so").onclick=()=>gec(1);
   yan.innerHTML=`<div><h1>Bina ve çevresi</h1></div><p>${c[2]}</p><ul class="liste">${A.cevre.map((x,i)=>`<li><button data-c="${i}" class="${i===n?"on":""}" ${i===n?'aria-current="true"':""}><b>${x[1]}</b></button></li>`).join("")}</ul><button class="wa ana" id="sec">Daire seçmeye geçin</button><a class="wa" target="_blank" rel="noopener" href="${wa()}">WhatsApp'tan bilgi alın</a>`;
-  yan.querySelectorAll("[data-c]").forEach(e=>e.onclick=()=>location.replace("#cevre/"+e.dataset.c));$("#sec").onclick=()=>git("#bina");
+  yan.querySelectorAll("[data-c]").forEach(e=>e.onclick=()=>git("#cevre/"+e.dataset.c));$("#sec").onclick=()=>git("#bina");
 }
 function bolumler(top,sat){const k=A.tipler.map(t=>t.alan),en=Math.min(...k),eb=Math.max(...k),f=x=>String(x).replace(".",",");
  return`<a class="kaydir" href="#alt-neden" aria-label="Aşağı kaydırın">KAYDIRIN</a><div class="alt">
@@ -571,10 +572,10 @@ function giris(ac){
   g.querySelector(".atla").onclick=()=>sona(!azHareket);
   clearInterval(giris.z);ileri();if(azHareket)requestAnimationFrame(()=>sona(0))
 }
-function yol(){
+let girisYer=0;function yol(geri){
   let h=location.hash,m;try{h=decodeURIComponent(h)}catch{h=""}
   if(!azHareket){const s=$("#supur");s.classList.remove("on");void s.offsetWidth;s.classList.add("on")}
-  giris(/^(#giris)?$/.test(h));b3ip(0);if(!/^#bina/.test(h))b3?.then?.(b=>b?.duraklat(true));
+  {const v=/^(#giris)?$/.test(h),g=$("#giris"),y=girisYer;if(!v&&!g.hidden&&!g.classList.contains("kapa"))girisYer=g.scrollTop;giris(v);if(v&&geri===true&&y)requestAnimationFrame(()=>requestAnimationFrame(()=>g.scrollTo({top:y,behavior:"instant"})))}b3ip(0);if(!/^#bina/.test(h))b3?.then?.(b=>b?.duraklat(true));
   if((m=h.match(/^#daire-(\d+)\/(\d+)\/(\d+)$/))&&m[1]>0&&m[1]<46)oda(+m[1],+m[2],+m[3]);
   else if((m=h.match(/^#daire-(\d+)$/))&&m[1]>0&&m[1]<46)daire(+m[1]);
   else if(m=h.match(/^#cevre(?:\/(\d+))?$/))cevre(+(m[1]||0));
@@ -582,9 +583,10 @@ function yol(){
   onceki=/^#daire-\d+\//.test(h)?"oda":/^#daire/.test(h)?"daire":/^#kat/.test(h)?"kat":/^#cevre/.test(h)?"cevre":"bina";
   yan.scrollTop=0;
 }
-addEventListener("keydown",e=>{if(e.target.type==="range"||$("#oynat"))return;if(e.key==="ArrowRight")$("#so")?.click();if(e.key==="ArrowLeft")$("#on")?.click()});
+addEventListener("keydown",e=>{if(e.target.matches?.("input,textarea")||$("#oynat"))return;if(e.key==="ArrowRight")$("#so")?.click();if(e.key==="ArrowLeft")$("#on")?.click()});
 $("#marka").innerHTML=`${A.proje} <span>${A.blok}</span>`;document.title=`${A.proje} ${A.blok} · Qtahya Platinum Gayrimenkul`;
-addEventListener("hashchange",yol);yol();
+Gecmis.basla(yol);
+window.QASIST={site:"pera",logo:"img/q.webp",ac:Gecmis.ac,git:h=>git("#"+h),baglam:()=>({daire:+(location.hash.match(/^#daire-(\d+)/)?.[1]||0)||null})};
 // acilis: logodaki elmasin icinden binaya gecis (oturumda bir kez)
 (()=>{const a=$("#acilis");let g=0;try{g=sessionStorage.acilis}catch{}
   if(g||azHareket||!/^(#giris)?$/.test(location.hash))return a.remove();
@@ -592,4 +594,4 @@ addEventListener("hashchange",yol);yol();
   const gec=()=>{if(a.classList.contains("gec"))return;try{sessionStorage.acilis=1}catch{}a.classList.add("gec");setTimeout(()=>a.remove(),1150)};
   const t=()=>setTimeout(gec,2300),i=a.querySelector("img");i.decode().then(t,gec);setTimeout(gec,6000);a.onclick=gec;addEventListener("keydown",gec,{once:true})})();
 ["plan3d.webp","q.webp","bina-gece.jpg"].forEach(n=>{new Image().src="img/"+n});
-</script></body></html>
+</script><script src="js/q-asist.js?v=1" defer></script></body></html>
